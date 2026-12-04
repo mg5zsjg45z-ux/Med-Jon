@@ -3,13 +3,14 @@ import secrets
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 from app.services import research, rag, generation
+from app.ratelimit import rate_limit
 
 def authorize(x_api_key: str = Header(default="")):
     expected = os.getenv("MEDJON_API_KEY", "")
     if not expected or not secrets.compare_digest(x_api_key, expected):
         raise HTTPException(401, "Acesso não autorizado")
 
-router = APIRouter(prefix="/research", dependencies=[Depends(authorize)])
+router = APIRouter(prefix="/research", dependencies=[Depends(authorize), Depends(rate_limit)])
 
 class Query(BaseModel):
     query: str = Field(min_length=2, max_length=500)
