@@ -13,7 +13,7 @@ docker compose up --build
 curl http://localhost:8000/health
 ```
 
-A API inicial expõe apenas a verificação de saúde. Adaptadores PubMed e Firecrawl existem como funções internas, ainda sem endpoints públicos. PostgreSQL/pgvector está provisionado, mas não integrado. Interface, RAG, cache e controle de créditos são pendentes.
+A API expõe /health e os endpoints autenticados /research/* (veja as fases abaixo), com rate limiting por IP configurável em MEDJON_RATE_LIMIT_PER_MINUTE.
 
 ## Testes locais
 
@@ -21,7 +21,7 @@ A API inicial expõe apenas a verificação de saúde. Adaptadores PubMed e Fire
 cd backend
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.lock
 python -m unittest discover -s tests
 ```
 
